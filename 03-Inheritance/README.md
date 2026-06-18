@@ -1,30 +1,30 @@
-# Pillar 3: Inheritance
+# Pillar 3: Inheritance (ইনহেরিটেন্স)
 
-## What is Inheritance?
-Inheritance is a mechanism that allows a new class (Derived Class or Child Class) to inherit the properties and methods of an existing class (Base Class or Parent Class). It represents an "IS-A" relationship.
+## ইনহেরিটেন্স কী?
+ইনহেরিটেন্স হলো এমন একটি মেকানিজম যার মাধ্যমে একটি নতুন ক্লাস (Derived Class বা Child Class) অন্য একটি বিদ্যমান ক্লাসের (Base Class বা Parent Class) প্রোপার্টি এবং মেথডগুলো অর্জন করতে পারে। এটি মূলত "IS-A" সম্পর্ক তৈরি করে (যেমন- Dog is an Animal)।
 
-In C#, inheritance is implemented using the `:` symbol.
+C# এ একটি ক্লাস অন্য ক্লাসকে ইনহেরিট করার জন্য কোলন (`:`) চিহ্ন ব্যবহার করা হয়।
 
-## Why is it useful?
-- **Code Reusability**: You don't have to write the same code again. You can reuse fields and methods of the existing class.
-- **Method Overriding**: It is required to achieve runtime polymorphism (which allows a child class to provide a specific implementation of a method that is already provided by its parent class).
-- **Logical Structure**: It helps in logically grouping classes together into a hierarchy.
+## কেন এটি দরকার?
+- **কোড রিইউজেবিলিটি (Code Reusability)**: একই কোড বারবার লিখতে হয় না। প্যারেন্ট ক্লাসে একবার মেথড লিখে দিলে সব চাইল্ড ক্লাস তা ব্যবহার করতে পারে।
+- **মেথড ওভাররাইডিং (Method Overriding)**: রান-টাইম পলিমরফিজম অর্জন করতে হলে ইনহেরিটেন্স আবশ্যক।
+- **লজিক্যাল স্ট্রাকচার**: বিভিন্ন ক্লাসকে সুন্দরভাবে সাজিয়ে একটি হায়ারার্কি (Hierarchy) তৈরি করা সহজ হয়।
 
-## Example
-Check the `InheritanceExample.cs` file for a practical example where `Dog` and `Cat` classes inherit common behaviors from an `Animal` base class.
+## উদাহরণ
+`InheritanceExample.cs` ফাইলে খেয়াল করুন, `Animal` নামে একটি প্যারেন্ট ক্লাস আছে। `Dog` এবং `Cat` ক্লাস দুটি `Animal` ক্লাসকে ইনহেরিট করেছে, যার ফলে এদের উভয়ের মধ্যেই `Name` এবং `Eat()` মেথড চলে এসেছে, যা আমাদের নতুন করে লিখতে হয়নি।
 
 ---
 
-## FAQ
+## FAQ (সাধারণ জিজ্ঞাসা)
 
-**Q: Does C# support multiple inheritance?**
-A: C# does **not** support multiple inheritance with classes (a class cannot have more than one base class). However, a class can implement multiple interfaces, which is a way to achieve multiple inheritance of behavior.
+**প্রশ্ন: C# এ কি একাধিক ক্লাস থেকে একসাথে ইনহেরিট (Multiple Inheritance) করা যায়?**
+উত্তর: না, C# এ একটি ক্লাস একসাথে একাধিক ক্লাস থেকে ইনহেরিট হতে পারে না। তবে একটি ক্লাস চাইলে একসাথে একাধিক ইন্টারফেস (Interface) ইমপ্লিমেন্ট করতে পারে, যা দিয়ে মূলত মাল্টিপল ইনহেরিটেন্সের অভাব পূরণ করা হয়।
 
-**Q: What is the `base` keyword used for in C#?**
-A: The `base` keyword is used to access members of the base class from within a derived class. It is commonly used to call the base class constructor or to call a base class method that has been overridden in the derived class.
+**প্রশ্ন: `base` কিওয়ার্ড এর কাজ কী?**
+উত্তর: চাইল্ড ক্লাসের ভেতর থেকে প্যারেন্ট ক্লাসের কোনো কিছু (যেমন- কনস্ট্রাক্টর, মেথড বা প্রোপার্টি) অ্যাক্সেস করতে `base` কিওয়ার্ড ব্যবহার করা হয়। যেমন `base(name)` লিখে আমরা প্যারেন্ট ক্লাসের কনস্ট্রাক্টরকে কল করেছি।
 
-**Q: What does the `sealed` keyword do?**
-A: If a class is declared as `sealed`, it cannot be inherited by any other class. It prevents derivation.
+**প্রশ্ন: `sealed` কিওয়ার্ড কী কাজ করে?**
+উত্তর: কোনো ক্লাসের আগে `sealed` লিখে দিলে সেই ক্লাসকে আর কেউ ইনহেরিট করতে পারে না। অর্থাৎ, এটি ইনহেরিটেন্স বন্ধ করে দেয়।
 
-**Q: Do child classes inherit private members of the parent class?**
-A: No, private members are not inherited. However, if the base class provides public or protected properties/methods to access them, the derived class can use those. Protected members are specifically designed to be accessible within the class and any classes derived from it.
+**প্রশ্ন: চাইল্ড ক্লাস কি প্যারেন্ট ক্লাসের `private` মেম্বার ইনহেরিট করে?**
+উত্তর: না, চাইল্ড ক্লাস প্যারেন্ট ক্লাসের `private` মেম্বারগুলোতে সরাসরি অ্যাক্সেস পায় না। তবে প্যারেন্ট ক্লাস যদি ওই প্রাইভেট মেম্বারগুলোকে অ্যাক্সেস করার জন্য কোনো `public` বা `protected` মেথড/প্রোপার্টি দেয়, তখন চাইল্ড ক্লাস সেগুলোর মাধ্যমে তা ব্যবহার করতে পারে।

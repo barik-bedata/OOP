@@ -1,18 +1,18 @@
 # Object-Oriented Programming (OOP) in C#
 
-Welcome to the Object-Oriented Programming (OOP) learning repository! This project is designed to help you understand the core concepts of OOP using C#.
+অবজেক্ট-অরিয়েন্টেড প্রোগ্রামিং (OOP) এর লার্নিং রিপোজিটরিতে আপনাকে স্বাগতম! C# ব্যবহার করে OOP এর মূল কনসেপ্টগুলো সহজে বোঝার জন্য এই প্রজেক্টটি তৈরি করা হয়েছে।
 
-## The 4 Pillars of OOP
+## OOP এর ৪টি পিলার (The 4 Pillars of OOP)
 
-Object-Oriented Programming is based on four fundamental principles (often called the 4 pillars). These principles help us write clean, organized, and reusable code.
+অবজেক্ট-অরিয়েন্টেড প্রোগ্রামিং মূলত ৪টি প্রধান নীতির ওপর ভিত্তি করে কাজ করে (যাদেরকে ৪টি পিলার বলা হয়)। এই নীতিগুলো আমাদের ক্লিন, সাজানো এবং পুনরায় ব্যবহারযোগ্য (reusable) কোড লিখতে সাহায্য করে।
 
-1. **[Encapsulation](./01-Encapsulation/)**: Bundling data (variables) and methods (functions) that operate on the data into a single unit (class), and restricting direct access to some of the object's components.
-2. **[Abstraction](./02-Abstraction/)**: Hiding the complex implementation details and showing only the essential features of the object.
-3. **[Inheritance](./03-Inheritance/)**: A mechanism where one class acquires the properties and behaviors of another class, promoting code reusability.
-4. **[Polymorphism](./04-Polymorphism/)**: The ability of different objects to respond, each in its own way, to identical messages (method calls). It allows one interface to be used for a general class of actions.
+১. **[Encapsulation (এনক্যাপসুলেশন)](./01-Encapsulation/)**: ডেটা (ভ্যারিয়েবল) এবং সেই ডেটা নিয়ে কাজ করা মেথডগুলোকে (ফাংশন) একটি সিঙ্গেল ইউনিটের (ক্লাস) মধ্যে আবদ্ধ করে রাখা। এর মাধ্যমে বাইরের অপ্রয়োজনীয় অ্যাক্সেস থেকে ডেটাকে সুরক্ষিত রাখা যায়।
+২. **[Abstraction (অ্যাবস্ট্রাকশন)](./02-Abstraction/)**: ভেতরের জটিল কাজগুলো (implementation) লুকিয়ে রেখে শুধুমাত্র বাইরের প্রয়োজনীয় ফিচারগুলো ইউজারকে দেখানো।
+৩. **[Inheritance (ইনহেরিটেন্স)](./03-Inheritance/)**: এমন একটি প্রক্রিয়া যার মাধ্যমে একটি ক্লাস অন্য একটি ক্লাসের প্রোপার্টি এবং মেথডগুলো ব্যবহার করতে পারে। এর ফলে একই কোড বারবার লিখতে হয় না (Code reusability)।
+৪. **[Polymorphism (পলিমরফিজম)](./04-Polymorphism/)**: পলিমরফিজম মানে হলো "বহুরূপতা"। এটি একই নামের মেথডকে বিভিন্ন অবস্থায় ভিন্ন ভিন্ন ভাবে কাজ করার সুবিধা দেয়।
 
-## Folder Structure
+## ফোল্ডার স্ট্রাকচার
 
-Navigate through the folders to learn about each concept in detail. Every folder contains:
-- A `README.md` file with a detailed explanation and FAQs.
-- A `.cs` file with a practical C# example demonstrating the concept.
+প্রতিটি কনসেপ্ট বিস্তারিত জানতে সংশ্লিষ্ট ফোল্ডারে প্রবেশ করুন। প্রতিটি ফোল্ডারে আপনি পাবেন:
+- একটি `README.md` ফাইল যেখানে কনসেপ্টটি বাংলায় বিস্তারিত ব্যাখ্যা করা আছে এবং সাথে FAQ দেওয়া আছে।
+- একটি `.cs` ফাইল যেখানে C# এর প্র্যাকটিকাল উদাহরণ দেওয়া আছে।

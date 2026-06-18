@@ -1,29 +1,29 @@
-# Pillar 1: Encapsulation
+# Pillar 1: Encapsulation (এনক্যাপসুলেশন)
 
-## What is Encapsulation?
-Encapsulation is the mechanism of hiding the internal state (data) of an object and requiring all interaction to be performed through an object's methods. It is like a protective shield that prevents the data from being accessed by the code outside this shield.
+## এনক্যাপসুলেশন কী?
+এনক্যাপসুলেশন হলো অবজেক্টের ইন্টারনাল স্টেট (ডেটা বা ভ্যারিয়েবল) লুকিয়ে রাখা এবং সেই ডেটার সাথে ইন্টারঅ্যাক্ট করার জন্য কিছু নির্দিষ্ট মেথড (যেমন- getter/setter) তৈরি করে দেওয়া। এটি অনেকটা একটি ক্যাপসুলের মতো, যার ভেতরে ঔষধ সুরক্ষিত থাকে এবং বাইরের কেউ সরাসরি ঔষধটি স্পর্শ করতে পারে না।
 
-In C#, we achieve encapsulation using:
-1. **Access Modifiers**: Like `private`, `public`, `protected`, etc.
-2. **Properties**: Using `get` and `set` accessors to control how variables are read or modified.
+C# এ আমরা সাধারণত যেভাবে এনক্যাপসুলেশন অর্জন করি:
+১. **Access Modifiers**: যেমন- `private`, `public`, `protected` ইত্যাদির ব্যবহার।
+২. **Properties**: `get` এবং `set` অ্যাক্সেসরের মাধ্যমে ভ্যারিয়েবল কীভাবে পড়া বা পরিবর্তন করা হবে তা নিয়ন্ত্রণ করা।
 
-## Why is it useful?
-- **Data Hiding**: The user has no idea about the inner implementation of the class. It will not be visible to the user that how the class is storing values in the variables.
-- **Increased Security**: You can make the variables read-only or write-only.
-- **Flexibility**: The code of the encapsulated class can be changed independently without affecting other classes.
+## কেন এটি দরকার?
+- **ডেটা হাইডিং (Data Hiding)**: ক্লাসের ভেতরে কীভাবে ডেটা স্টোর হচ্ছে, তা বাইরের কেউ জানতে পারে না।
+- **সিকিউরিটি বৃদ্ধি**: আপনি চাইলে কোনো ভ্যারিয়েবলকে শুধুমাত্র রিড-অনলি (read-only) বা রাইট-অনলি (write-only) করে দিতে পারেন।
+- **ফ্লেক্সিবিলিটি**: এনক্যাপসুলেটেড ক্লাসের ভেতরের কোড পরিবর্তন করলেও অন্য কোনো ক্লাসে এর প্রভাব পড়ে না।
 
-## Example
-Check the `EncapsulationExample.cs` file for a practical example of a Bank Account, where the balance cannot be modified directly from outside the class.
+## উদাহরণ
+`EncapsulationExample.cs` ফাইলে একটি ব্যাংক অ্যাকাউন্টের উদাহরণ দেওয়া আছে। খেয়াল করলে দেখবেন, অ্যাকাউন্টের ব্যালেন্স (`_balance`) সরাসরি বাইরে থেকে পরিবর্তন করা যায় না, শুধুমাত্র `Deposit` বা `Withdraw` মেথডের মাধ্যমেই পরিবর্তন করা সম্ভব।
 
 ---
 
-## FAQ
+## FAQ (সাধারণ জিজ্ঞাসা)
 
-**Q: What is the difference between Abstraction and Encapsulation?**
-A: Encapsulation is about **hiding the internal state and implementation details** (data hiding), whereas Abstraction is about **hiding complex implementation details and showing only the necessary features** to the outside world. Encapsulation helps to achieve abstraction.
+**প্রশ্ন: Abstraction এবং Encapsulation এর মধ্যে পার্থক্য কী?**
+উত্তর: এনক্যাপসুলেশন হলো **ইন্টারনাল ডেটা এবং কাজ করার পদ্ধতিকে লুকিয়ে রাখা** (ডেটা হাইডিং)। আর অ্যাবস্ট্রাকশন হলো **জটিল ইমপ্লিমেন্টেশন লুকিয়ে রেখে শুধুমাত্র দরকারি ফিচারগুলো বাইরের দুনিয়াকে দেখানো**। এনক্যাপসুলেশন মূলত অ্যাবস্ট্রাকশন অর্জনে সাহায্য করে।
 
-**Q: Can we achieve 100% encapsulation in C#?**
-A: Yes, by making all data members (fields) private and providing public methods or properties to access them.
+**প্রশ্ন: Private ছাড়া কি এনক্যাপসুলেশন সম্ভব?**
+উত্তর: হ্যাঁ, সম্ভব! এনক্যাপসুলেশনের মূল উদ্দেশ্য হলো ডেটা অ্যাক্সেস কন্ট্রোল করা। আপনি যদি `protected` বা `internal` ব্যবহার করেন, তাহলেও কিন্তু বাইরের যে কেউ সরাসরি ডেটা অ্যাক্সেস করতে পারছে না, বরং একটি নির্দিষ্ট বাউন্ডারির মধ্যে ডেটা আবদ্ধ থাকছে (যেমন- `protected` দিলে শুধু চাইল্ড ক্লাস অ্যাক্সেস পায়)। তাই `private` ছাড়াও এনক্যাপসুলেশন সম্ভব, তবে `private` হলো ডেটা হাইডিংয়ের সবচেয়ে কড়া (strict) এবং সাধারণ উপায়।
 
-**Q: What are properties in C#?**
-A: Properties are special methods called accessors (`get` and `set`). They allow us to use variables as if they were public fields, while still keeping them encapsulated and executing logic when they are read or written.
+**প্রশ্ন: C# এ Properties কী?**
+উত্তর: প্রোপার্টি হলো বিশেষ ধরনের মেথড (`get` এবং `set`)। এগুলো ব্যবহার করে আমরা প্রাইভেট ভ্যারিয়েবলের মান পড়তে বা পরিবর্তন করতে পারি, এবং মান পরিবর্তন করার সময় চাইলে এক্সট্রা ভ্যালিডেশন (যেমন- ব্যালেন্স নেগেটিভ হওয়া যাবে না) যুক্ত করতে পারি।

@@ -1,38 +1,38 @@
-# Pillar 4: Polymorphism
+# Pillar 4: Polymorphism (পলিমরফিজম)
 
-## What is Polymorphism?
-Polymorphism means "many forms" in Greek. In OOP, it allows objects of different classes to be treated as objects of a common base class. More importantly, it allows methods to do different things based on the object it is acting upon, even if they share the same name.
+## পলিমরফিজম কী?
+গ্রিক শব্দ পলিমরফিজম (Polymorphism) এর অর্থ হলো "বহুরূপতা" (Many forms)। অবজেক্ট-অরিয়েন্টেড প্রোগ্রামিংয়ে এর মানে হলো, একই মেথড বা ফাংশন ভিন্ন ভিন্ন ক্লাসে ভিন্ন ভিন্ন ভাবে কাজ করতে পারে। 
 
-There are two main types of polymorphism in C#:
+C# এ পলিমরফিজম প্রধানত দুই প্রকার:
 
-1. **Compile-time Polymorphism (Static Binding / Early Binding)**: 
-   - Achieved through **Method Overloading** or **Operator Overloading**.
-   - Multiple methods can have the same name but different parameters (type, number, or order).
+১. **Compile-time Polymorphism (Static Binding / Early Binding)**: 
+   - এটি **Method Overloading** এর মাধ্যমে অর্জন করা হয়।
+   - একই ক্লাসের মধ্যে একই নামের একাধিক মেথড থাকতে পারে, তবে তাদের প্যারামিটার (টাইপ বা সংখ্যা) আলাদা হতে হবে।
 
-2. **Run-time Polymorphism (Dynamic Binding / Late Binding)**:
-   - Achieved through **Method Overriding**.
-   - A derived class provides a specific implementation of a method that is already defined in its base class using `virtual` and `override` keywords.
+২. **Run-time Polymorphism (Dynamic Binding / Late Binding)**:
+   - এটি **Method Overriding** এর মাধ্যমে অর্জন করা হয়।
+   - এক্ষেত্রে প্যারেন্ট ক্লাস এবং চাইল্ড ক্লাসে একই নামের এবং একই প্যারামিটারের মেথড থাকে। চাইল্ড ক্লাস তার প্যারেন্ট ক্লাসের মেথডকে নিজের মতো করে মডিফাই (override) করে নেয়। এর জন্য প্যারেন্ট ক্লাসে `virtual` এবং চাইল্ড ক্লাসে `override` কিওয়ার্ড ব্যবহার করতে হয়।
 
-## Why is it useful?
-- **Flexibility**: You can write code that works on the superclass, and it will automatically work with any subclass.
-- **Simplicity**: Code becomes easier to read and maintain. You don't need to remember many different method names for the same action (e.g., `AddInts()`, `AddDoubles()`, you just use `Add()`).
-- **Extensibility**: It's easy to add new classes that follow the same interface or inherit the same base class without breaking existing code.
+## কেন এটি দরকার?
+- **ফ্লেক্সিবিলিটি**: আপনি চাইলে একটি জেনেরিক লিস্টে সব চাইল্ড ক্লাসের অবজেক্ট রেখে একই মেথড কল করতে পারেন, এবং প্রতিটি অবজেক্ট তার নিজস্ব নিয়মে কাজ করবে।
+- **সহজ ব্যবহার**: একই কাজের জন্য ভিন্ন ভিন্ন নাম (যেমন- `AddInts()`, `AddDoubles()`) মনে রাখার দরকার নেই। একই নাম (`Add()`) দিয়ে ভিন্ন টাইপের কাজ করা যায়।
+- **এক্সটেনসিবিলিটি**: বিদ্যমান কোড নষ্ট না করেই খুব সহজে নতুন ক্লাস যুক্ত করা যায়।
 
-## Example
-Check the `PolymorphismExample.cs` file for examples demonstrating both compile-time (method overloading) and run-time (method overriding) polymorphism.
+## উদাহরণ
+`PolymorphismExample.cs` ফাইলে মেথড ওভারলোডিং (একই `Add` মেথড ভিন্ন প্যারামিটারে) এবং মেথড ওভাররাইডিং (একই `Move` মেথড ভিন্ন পশু/পাখির ক্ষেত্রে ভিন্ন আউটপুট দিচ্ছে) এর সুন্দর উদাহরণ দেওয়া আছে।
 
 ---
 
-## FAQ
+## FAQ (সাধারণ জিজ্ঞাসা)
 
-**Q: What is Method Overloading?**
-A: It is when two or more methods in the same class have the exact same name but different parameters (number of parameters, type of parameters, or both). The return type does NOT determine an overload.
+**প্রশ্ন: মেথড ওভারলোডিং (Method Overloading) কী?**
+উত্তর: যখন একটি ক্লাসে একই নামের একাধিক মেথড থাকে কিন্তু তাদের প্যারামিটার লিস্ট (সংখ্যা, টাইপ বা ক্রম) ভিন্ন হয়, তখন তাকে মেথড ওভারলোডিং বলে। মনে রাখবেন, শুধু রিটার্ন টাইপ পরিবর্তন করে ওভারলোডিং করা যায় না।
 
-**Q: What is Method Overriding?**
-A: It is when a derived class provides a new, specific implementation for a method that is defined in the base class. The method signature must be identical. The base method must be marked as `virtual` or `abstract`, and the derived method must use the `override` keyword.
+**প্রশ্ন: মেথড ওভাররাইডিং (Method Overriding) কী?**
+উত্তর: যখন ইনহেরিট করা কোনো চাইল্ড ক্লাস তার প্যারেন্ট ক্লাসের কোনো মেথডকে নিজের প্রয়োজনমতো নতুন করে ডিফাইন করে, তখন তাকে মেথড ওভাররাইডিং বলে। এক্ষেত্রে দুটি মেথডের সিগনেচার (নাম ও প্যারামিটার) হুবহু এক হতে হয়।
 
-**Q: Can we override a non-virtual method?**
-A: No, in C#, methods are non-virtual by default. You cannot override them unless they are explicitly marked with the `virtual` or `abstract` modifier.
+**প্রশ্ন: আমরা কি সাধারণ (non-virtual) মেথড ওভাররাইড করতে পারি?**
+উত্তর: না। C# এ ওভাররাইড করতে হলে প্যারেন্ট ক্লাসের মেথডটির আগে অবশ্যই `virtual` অথবা `abstract` লেখা থাকতে হবে।
 
-**Q: What is the `new` keyword used for in method hiding?**
-A: If a method in a derived class has the same name as a method in the base class, but the base method isn't `virtual`, you can use the `new` keyword in the derived class to explicitly "hide" the base class method. This is different from overriding.
+**প্রশ্ন: মেথড হাইডিংয়ে `new` কিওয়ার্ডের কাজ কী?**
+উত্তর: যদি প্যারেন্ট ক্লাসে কোনো `virtual` মেথড না থাকে, কিন্তু চাইল্ড ক্লাসে আপনি একই নামের একটি মেথড তৈরি করতে চান, তখন `new` কিওয়ার্ড ব্যবহার করে প্যারেন্ট ক্লাসের মেথডটিকে "হাইড" (hide) করা যায়। এটি ওভাররাইডিং থেকে ভিন্ন।
